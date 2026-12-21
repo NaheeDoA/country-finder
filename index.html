@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country Finder | countries.dev</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">◎</span>
+            <span>countries<span class="logo-blue">.dev</span></span>
+        </a>
+
+        <nav>
+            <a href="#explore">Explore</a>
+            <a href="https://countries.dev/docs">Docs</a>
+            <a href="https://countries.dev/">countries.dev</a>
+        </nav>
+
+        <button class="theme-button" id="themeButton" aria-label="Toggle theme">☀</button>
+    </header>
+
+    <main>
+        <section class="hero" id="explore">
+
+            <div class="hero-content">
+                <h1>Explore the world.</h1>
+
+                <p class="subtitle">
+                    Discover countries, capitals, flags and more.
+                </p>
+
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input
+                        type="text"
+                        id="countryCode"
+                        placeholder="Enter a country code — try ET or JP"
+                        maxlength="2"
+                    >
+                    <button id="searchBtn">Search</button>
+                </div>
+
+                <div class="hero-buttons">
+                    <a href="#explore" class="primary-button">Explore the data</a>
+                    <a href="https://countries.dev/docs" target="_blank" class="secondary-button">Read the docs</a>
+                </div>
+            </div>
+
+            <div class="globe">
+                <div class="globe-grid"></div>
+                <div class="globe-dot dot1"></div>
+                <div class="globe-dot dot2"></div>
+                <div class="globe-dot dot3"></div>
+                <div class="globe-dot dot4"></div>
+                <div class="globe-dot dot5"></div>
+                <div class="globe-dot dot6"></div>
+                <div class="globe-dot dot7"></div>
+                <div class="globe-dot dot8"></div>
+            </div>
+
+        </section>
+
+        <section class="results-section">
+            <div class="section-heading">
+                <span class="section-label">COUNTRY EXPLORER</span>
+                <h2>Country Information</h2>
+                <p>Search for a country to explore its information.</p>
+            </div>
+
+            <div id="result"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Country Finder | Powered by Countries.dev API</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

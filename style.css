@@ -1,0 +1,454 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #101010;
+    color: #f5f5f5;
+    min-height: 100vh;
+}
+
+.navbar {
+    height: 74px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #111111;
+    border-bottom: 1px solid #292929;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    color: #111;
+    border-radius: 50%;
+    font-size: 30px;
+}
+
+.logo-blue {
+    color: #78a9f5;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #999;
+    text-decoration: none;
+    font-size: 17px;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.theme-button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    background: #202020;
+    color: white;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+.hero {
+    position: relative;
+    max-width: 1625px;
+    min-height: 625px;
+    margin: 0 auto;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 50% 105%, #263c5a 0%, transparent 55%),
+        linear-gradient(135deg, #111a28, #182536 55%, #10151e);
+    border-left: 1px solid #292929;
+    border-right: 1px solid #292929;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        48deg,
+        transparent 0px,
+        transparent 65px,
+        rgba(137, 170, 220, 0.18) 66px,
+        transparent 68px
+    );
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding: 70px 20px 0;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    margin-bottom: 15px;
+    color: #f5f7fb;
+}
+
+.subtitle {
+    color: #a8b2c1;
+    font-size: 18px;
+    margin-bottom: 35px;
+}
+
+.search-box {
+    max-width: 860px;
+    height: 70px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 12px 8px 25px;
+    background: #080808;
+    border: 1px solid #303030;
+    border-radius: 50px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.search-icon {
+    color: #999;
+    font-size: 30px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 17px;
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+.search-box button {
+    padding: 15px 28px;
+    border: none;
+    border-radius: 30px;
+    background: #7da8e9;
+    color: #101827;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    background: #9bbcf0;
+}
+
+.search-box button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.primary-button,
+.secondary-button {
+    padding: 19px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: #7da8e9;
+    color: #101827;
+}
+
+.primary-button:hover {
+    background: #a0bff0;
+}
+
+.secondary-button {
+    background: #080808;
+    color: white;
+    border: 1px solid #303030;
+}
+
+.secondary-button:hover {
+    background: #292929;
+}
+
+.globe {
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    bottom: -390px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 30%, #101522, #030407 70%);
+    box-shadow: 0 -10px 70px rgba(0, 0, 0, 0.7);
+    overflow: hidden;
+}
+
+.globe-grid {
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    background-image: radial-gradient(
+        circle,
+        rgba(123, 158, 226, 0.9) 1px,
+        transparent 2px
+    );
+    background-size: 13px 13px;
+    mask-image: radial-gradient(ellipse, black 30%, transparent 75%);
+    opacity: 0.7;
+}
+
+.globe-dot {
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    background: #377cf0;
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(55, 124, 240, 0.4);
+}
+
+.dot1 { top: 110px; left: 80px; }
+.dot2 { top: 85px; left: 120px; }
+.dot3 { top: 140px; left: 220px; }
+.dot4 { top: 150px; left: 290px; }
+.dot5 { top: 95px; left: 340px; }
+.dot6 { top: 125px; left: 410px; }
+.dot7 { top: 210px; left: 150px; }
+.dot8 { top: 185px; left: 500px; }
+
+.results-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 25px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.section-label {
+    color: #7da8e9;
+    font-size: 12px;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #999;
+}
+
+#result {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+.country-card {
+    background: #191f2a;
+    border: 1px solid #303b4c;
+    border-radius: 15px;
+    padding: 30px;
+}
+
+.country-card h2 {
+    text-align: center;
+    color: #8eb5f4;
+    margin-bottom: 25px;
+    font-size: 27px;
+}
+
+.country-card p {
+    padding: 12px 0;
+    color: #cbd5e1;
+    border-bottom: 1px solid #303b4c;
+    line-height: 1.5;
+}
+
+.flag {
+    text-align: center;
+    font-size: 60px;
+    margin-bottom: 15px;
+}
+
+.flag img {
+    max-width: 100px;
+    height: auto;
+}
+
+.loading {
+    text-align: center;
+    color: #7da8e9;
+}
+
+.error {
+    text-align: center;
+    color: #ff7777;
+}
+
+footer {
+    padding: 25px;
+    text-align: center;
+    color: #777;
+    border-top: 1px solid #292929;
+    font-size: 14px;
+}
+
+body.light-mode {
+    background: #f1f5f9;
+    color: #172033;
+}
+
+body.light-mode .navbar {
+    background: #fff;
+    border-color: #ddd;
+}
+
+body.light-mode .logo {
+    color: #172033;
+}
+
+body.light-mode nav a {
+    color: #555;
+}
+
+body.light-mode .results-section {
+    color: #172033;
+}
+
+body.light-mode .country-card {
+    background: #fff;
+    border-color: #ddd;
+}
+
+body.light-mode .country-card p {
+    color: #334155;
+    border-color: #ddd;
+}
+
+body.light-mode footer {
+    border-color: #ddd;
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        height: auto;
+        min-height: 65px;
+        padding: 12px 18px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 22px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        min-height: 580px;
+    }
+
+    .hero-content {
+        padding-top: 65px;
+    }
+
+    .search-box {
+        height: 60px;
+        padding-left: 15px;
+        gap: 8px;
+    }
+
+    .search-box input {
+        font-size: 13px;
+    }
+
+    .search-box button {
+        padding: 13px 17px;
+        font-size: 13px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .primary-button,
+    .secondary-button {
+        padding: 15px 18px;
+        font-size: 14px;
+    }
+
+    .globe {
+        width: 500px;
+        height: 500px;
+        bottom: -330px;
+    }
+
+    .results-section {
+        padding: 45px 18px;
+    }
+}
+#result {
+    scroll-margin-top: 30px;
+}
